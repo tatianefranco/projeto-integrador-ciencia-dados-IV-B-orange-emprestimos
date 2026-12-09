@@ -20,7 +20,7 @@ Quais características do cliente mais influenciam a aprovação de um emprésti
 O fluxo foi montado no Orange, seguindo as etapas do relatório:
 
 1. **Exploração:** *File*, *Distributions*, *Scatter Plot*, *Box Plot*, *Feature Statistics* e *Data Table*.
-2. **Preparação:** *Select Columns* e *Preprocess*, com tratamento de valores ausentes e transformação de variáveis.
+2. **Preparação:** *Select Columns* e *Preprocess*, para tratamento dos dados antes da modelagem.
 3. **Modelagem:** *Tree* e *Tree Viewer*, e depois *Random Forest* para comparação.
 4. **Avaliação:** *Test and Score* e *Confusion Matrix*.
 
@@ -28,7 +28,7 @@ O fluxo foi montado no Orange, seguindo as etapas do relatório:
 
 - A **árvore de decisão** do relatório atingiu uma taxa de acerto de cerca de 71,7%.
 - A matriz de confusão da árvore (Figura 19 do relatório) mostra 98 previsões corretas de recusa e 342 de aprovação, num total de 614 casos.
-- O relatório compara a árvore com o **Random Forest** e conclui que a combinação de modelos melhorou a acurácia em relação à árvore.
+- O relatório compara a árvore com o **Random Forest** e aponta melhora de acurácia em relação à árvore.
 
 Capturas das telas do Orange:
 
@@ -55,7 +55,7 @@ Capturas das telas do Orange:
 
 ## Tecnologias
 
-Orange Data Mining 3.
+Orange Data Mining.
 
 ## Status
 
