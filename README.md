@@ -1,59 +1,62 @@
-# Projeto Integrador em Ciência de Dados III: sistema especialista para infraestrutura escolar
+# Projeto Integrador em Ciência de Dados IV-B: modelo de aprovação de empréstimo com Orange
 
-Sistema especialista em Python que diagnostica problemas de energia, internet e equipamentos em escolas, a partir de respostas sobre a infraestrutura. Usa uma base de conhecimento com regras SE-ENTÃO e um mecanismo de inferência, como nos sistemas especialistas estudados na disciplina de Introdução à IA.
+Modelo preditivo para decidir a aprovação ou a rejeição de solicitações de empréstimo a partir do perfil de clientes, construído no Orange Data Mining **sem programação**, com fluxo visual de *widgets*.
 
-## Problema
+> **Referência do trabalho:** relatório do Projeto Integrador em Ciência de Dados IV-B, dezembro de 2023. Os valores deste README foram transcritos do relatório original.
 
-Quando uma escola perde conexão ou um equipamento para de funcionar, a equipe nem sempre sabe por onde começar. Um sistema baseado em regras pode orientar o diagnóstico a partir de perguntas simples e explicar cada conclusão.
+## Pergunta
 
-## Como funciona
+Quais características do cliente mais influenciam a aprovação de um empréstimo, e qual modelo prevê melhor essa decisão?
 
-- **Base de conhecimento:** regras no formato SE condição(ões) ENTÃO conclusão, criadas a partir de exemplos de diagnóstico.
-- **Mecanismo de inferência:** encadeamento para frente. Os fatos informados pelo usuário disparam regras, até chegar a uma conclusão.
-- **Explicação:** o sistema informa quais regras e fatos levaram à conclusão.
+## Dados
 
-Exemplo de regra:
+- **Origem:** base simulada de clientes de um banco fictício, com variáveis como renda, histórico de crédito, idade e tipo de imóvel, segundo o relatório.
+- **Tamanho:** 614 registros na matriz de confusão do relatório.
+- **Variáveis:** Gender, Married, Education, Self_Employed, ApplicantIncome, CoapplicantIncome, LoanAmount, Loan_Amount_Term, Credit_History, Property_Area, e a variável-alvo Loan_Status.
+- **Arquivo:** não está neste repositório.
 
-```
-SE   a escola não tem energia da rede pública
-E    não há gerador
-ENTÃO verificar fornecimento de energia e registrar a ocorrência
-```
+## Metodologia
 
-## Relação com o Censo Escolar
+O fluxo foi montado no Orange, seguindo as etapas do relatório:
 
-As variáveis de infraestrutura do Censo Escolar (INEP) inspiram as perguntas e os fatos do sistema, como energia da rede pública, energia renovável, internet e banda larga e quantidade de computadores. O sistema não usa dados individuais de escolas para diagnóstico. As regras são exemplos didáticos.
+1. **Exploração:** *File*, *Distributions*, *Scatter Plot*, *Box Plot*, *Feature Statistics* e *Data Table*.
+2. **Preparação:** *Select Columns* e *Preprocess*, com tratamento de valores ausentes e transformação de variáveis.
+3. **Modelagem:** *Tree* e *Tree Viewer*, e depois *Random Forest* para comparação.
+4. **Avaliação:** *Test and Score* e *Confusion Matrix*.
 
-## Escopo
+## Principais resultados
 
-- Base de conhecimento com regras de energia, internet e equipamentos.
-- Mecanismo de inferência com encadeamento para frente.
-- Explicação da conclusão.
-- Testes para as regras principais.
+- A **árvore de decisão** do relatório atingiu uma taxa de acerto de cerca de 71,7%.
+- A matriz de confusão da árvore (Figura 19 do relatório) mostra 98 previsões corretas de recusa e 342 de aprovação, num total de 614 casos.
+- O relatório compara a árvore com o **Random Forest** e conclui que a combinação de modelos melhorou a acurácia em relação à árvore.
 
-## Como executar
+Capturas das telas do Orange:
 
-```bash
-git clone https://github.com/tatianefranco/projeto-integrador-ciencia-dados-III-sistema-especialista.git
-cd projeto-integrador-ciencia-dados-III-sistema-especialista
-python -m pytest tests/
-```
+![Fluxo de widgets no Orange para análise exploratória](imagens/01-orange-widgets-analise-exploratoria.png)
 
-## Estrutura
+![Árvore de decisão no Tree Viewer](imagens/02-orange-arvore-de-decisao.png)
 
-```
-├── README.md
-├── requirements.txt   (sem dependências externas)
-├── src/       base de conhecimento e mecanismo de inferência
-├── tests/     testes das regras e da inferência
-├── docs/      descrição das regras e exemplos de diagnóstico
-└── imagens/   diagramas, se houver
-```
+![Matriz de confusão do modelo](imagens/03-orange-matriz-de-confusao.png)
+
+> **Observação:** o texto do relatório cita 436 empréstimos concedidos, enquanto a matriz da Figura 19 soma 440 acertos (98 + 342). Os valores foram mantidos como aparecem no relatório, sem nova conferência.
+
+## Limitações
+
+- Os dados são simulados, por isso os resultados não representam decisões de crédito reais.
+- Os modelos foram avaliados com um único fluxo de teste, sem validação cruzada.
+- O fluxo foi feito sem código, o que limita a reprodução automática.
+
+## Referências
+
+- BATISTA, Bruno. *Machine Learning sem código*. Ensina.AI, Medium. Disponível em: https://medium.com/ensina-ai/machine-learning-sem-c%C3%B3digo-636d1a8f9081. Acesso em 30 de novembro de 2023.
+- DOCUMENTATION. *Orange Data Mining*. Widget catalog. Disponível em: https://orangedatamining.com/widget-catalog/. Acesso entre 27 de novembro e 6 de dezembro de 2023.
+- ORANGE. *Data Mining*. Disponível em: https://orangedatamining.com/download/. Acesso entre 27 de novembro e 6 de dezembro de 2023.
+- WIKIPEDIA. *Orange (software)*. Disponível em: https://en.wikipedia.org/wiki/Orange_(software). Acesso em 1 de dezembro de 2023.
 
 ## Tecnologias
 
-Python (biblioteca padrão).
+Orange Data Mining 3.
 
 ## Status
 
-Em desenvolvimento.
+Experimentos concluídos no trabalho original. Repositório publicado com as capturas de tela.
